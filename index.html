@@ -133,6 +133,7 @@ textarea:focus{
 }
 
 @media(max-width:550px){
+
     .row{
         grid-template-columns:1fr;
         gap:0;
@@ -165,7 +166,7 @@ textarea:focus{
 <div class="row">
 
 <div class="form-group">
-<label>Student Name</label>
+<label for="studentName">Student Name</label>
 <input
     id="studentName"
     type="text"
@@ -174,7 +175,7 @@ textarea:focus{
 </div>
 
 <div class="form-group">
-<label>Student ID</label>
+<label for="studentId">Student ID</label>
 <input
     id="studentId"
     type="text"
@@ -184,11 +185,10 @@ textarea:focus{
 
 </div>
 
-
 <div class="row">
 
 <div class="form-group">
-<label>Father's Name</label>
+<label for="fatherName">Father's Name</label>
 <input
     id="fatherName"
     type="text"
@@ -197,7 +197,7 @@ textarea:focus{
 </div>
 
 <div class="form-group">
-<label>Mother's Name</label>
+<label for="motherName">Mother's Name</label>
 <input
     id="motherName"
     type="text"
@@ -207,11 +207,10 @@ textarea:focus{
 
 </div>
 
-
 <div class="row">
 
 <div class="form-group">
-<label>Date of Birth</label>
+<label for="dob">Date of Birth</label>
 <input
     id="dob"
     type="date"
@@ -219,16 +218,17 @@ textarea:focus{
 </div>
 
 <div class="form-group">
-<label>Mobile Number</label>
+<label for="mobile">Mobile Number</label>
 <input
     id="mobile"
     type="tel"
     placeholder="Enter mobile number"
+    maxlength="10"
+    pattern="[0-9]{10}"
     required>
 </div>
 
 </div>
-
 
 <div class="form-group">
 
@@ -265,11 +265,10 @@ Other
 
 </div>
 
-
 <div class="row">
 
 <div class="form-group">
-<label>Email</label>
+<label for="email">Email</label>
 <input
     id="email"
     type="email"
@@ -278,19 +277,16 @@ Other
 </div>
 
 <div class="form-group">
-<label>Course</label>
+<label for="course">Course</label>
 
 <select id="course" required>
 
-<option value="">
-Select Course
-</option>
-
-<option>DCA</option>
-<option>ADCA</option>
-<option>Computer Science</option>
-<option>Web Development</option>
-<option>Other</option>
+<option value="">Select Course</option>
+<option value="DCA">DCA</option>
+<option value="ADCA">ADCA</option>
+<option value="Computer Science">Computer Science</option>
+<option value="Web Development">Web Development</option>
+<option value="Other">Other</option>
 
 </select>
 
@@ -298,32 +294,27 @@ Select Course
 
 </div>
 
-
 <div class="form-group">
 
-<label>Class / Year</label>
+<label for="classYear">Class / Year</label>
 
 <select id="classYear" required>
 
-<option value="">
-Select Class / Year
-</option>
-
-<option>10th</option>
-<option>11th</option>
-<option>12th</option>
-<option>1st Year</option>
-<option>2nd Year</option>
-<option>3rd Year</option>
+<option value="">Select Class / Year</option>
+<option value="10th">10th</option>
+<option value="11th">11th</option>
+<option value="12th">12th</option>
+<option value="1st Year">1st Year</option>
+<option value="2nd Year">2nd Year</option>
+<option value="3rd Year">3rd Year</option>
 
 </select>
 
 </div>
 
-
 <div class="form-group">
 
-<label>Address</label>
+<label for="address">Address</label>
 
 <textarea
     id="address"
@@ -332,7 +323,6 @@ Select Class / Year
     required></textarea>
 
 </div>
-
 
 <button
     class="submit-btn"
@@ -355,15 +345,24 @@ Student Registration System
 
 </div>
 
-
 <script>
 
-/* GOOGLE APPS SCRIPT WEB APP URL */
+/*
+====================================================
+GOOGLE APPS SCRIPT WEB APP URL
+====================================================
+
+IMPORTANT:
+Yahan sirf Apps Script ka Web App URL hona chahiye
+jiske end me /exec ho.
+
+Example:
+https://script.google.com/macros/s/XXXXXXXX/exec
+*/
 
 const SCRIPT_URL =
-https://script.google.com/macros/library/d/1zdDhWZt5R5kANIIhw4J6kXcl5MZEVWSw5jg9McVID7wVpz517DuUGXRP/4
+"https://script.google.com/macros/s/AKfycbxSnTxeQHPE4oxNwMA7jVnCyV5LB00OKhKTTEsROMRARHio62n2xLv9AA7h1AG_7uv49g/exec";
 
-/* FORM SUBMIT */
 
 document
 .getElementById("studentForm")
@@ -379,32 +378,30 @@ document
     const status =
         document.getElementById("status");
 
-
     const selectedGender =
         document.querySelector(
             'input[name="gender"]:checked'
         );
 
-
     const data = {
 
         studentName:
-        document.getElementById("studentName").value,
+        document.getElementById("studentName").value.trim(),
 
         studentId:
-        document.getElementById("studentId").value,
+        document.getElementById("studentId").value.trim(),
 
         fatherName:
-        document.getElementById("fatherName").value,
+        document.getElementById("fatherName").value.trim(),
 
         motherName:
-        document.getElementById("motherName").value,
+        document.getElementById("motherName").value.trim(),
 
         dob:
         document.getElementById("dob").value,
 
         mobile:
-        document.getElementById("mobile").value,
+        document.getElementById("mobile").value.trim(),
 
         gender:
         selectedGender
@@ -412,7 +409,7 @@ document
         : "",
 
         email:
-        document.getElementById("email").value,
+        document.getElementById("email").value.trim(),
 
         course:
         document.getElementById("course").value,
@@ -421,10 +418,9 @@ document
         document.getElementById("classYear").value,
 
         address:
-        document.getElementById("address").value
+        document.getElementById("address").value.trim()
 
     };
-
 
     submitBtn.disabled = true;
 
@@ -434,19 +430,22 @@ document
     status.innerText =
         "Please wait...";
 
+    status.style.color =
+        "#555";
+
 
     fetch(SCRIPT_URL, {
 
-        method:"POST",
+        method: "POST",
 
-        mode:"no-cors",
+        mode: "no-cors",
 
-        headers:{
+        headers: {
             "Content-Type":
             "text/plain;charset=utf-8"
         },
 
-        body:JSON.stringify(data)
+        body: JSON.stringify(data)
 
     })
 
